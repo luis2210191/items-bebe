@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lista de Regalos para el Bebé</title>
+  <title>Lista de Regalos para Helena</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -12,6 +12,7 @@
       --muted: #64748b;
       --accent: #0284c7;
       --accent-hover: #0369a1;
+      --accent-soft: #e0f2fe;
       --border: #e2e8f0;
       --claimed-bg: #f1f5f9;
       --success: #15803d;
@@ -23,23 +24,82 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
+      line-height: 1.5;
     }
     .container {
       max-width: 860px;
       margin: 0 auto;
       padding: 24px 16px 64px;
     }
-    header { margin-bottom: 20px; }
-    h1 { margin: 0 0 6px; font-size: 1.65rem; }
-    .subtitle { margin: 0; color: var(--muted); }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 1.65rem;
+    }
+    .disclaimer {
+      margin: 0;
+      color: var(--text);
+      font-size: 0.98rem;
+    }
+
+    /* Tabs de categorías */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: thin;
+    }
+    .tab-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .tab-btn:hover {
+      background: #f1f5f9;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .tab-count {
+      font-size: 0.78rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: var(--text);
+    }
+    .tab-btn.active .tab-count {
+      background: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+
     .controls {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
-    input[type="search"], select {
+    input[type="search"] {
+      width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -47,7 +107,7 @@
       font-size: 0.95rem;
       color: var(--text);
     }
-    input[type="search"] { flex: 1 1 220px; }
+
     .list { display: grid; gap: 12px; }
     .item {
       background: var(--card);
@@ -62,7 +122,7 @@
     }
     .item.claimed {
       background: var(--claimed-bg);
-      opacity: 0.9;
+      opacity: 0.92;
     }
     .item-main {
       display: flex;
@@ -84,7 +144,7 @@
       font-size: 0.75rem;
       font-weight: 600;
       color: var(--accent);
-      background: #e0f2fe;
+      background: var(--accent-soft);
       padding: 2px 8px;
       border-radius: 999px;
       margin-bottom: 4px;
@@ -110,7 +170,7 @@
       align-items: center;
       gap: 8px;
     }
-    button {
+    button.action-btn {
       border: none;
       border-radius: 8px;
       padding: 8px 13px;
@@ -120,21 +180,21 @@
       background: var(--accent);
       color: #fff;
     }
-    button:hover { background: var(--accent-hover); }
-    button:disabled {
+    button.action-btn:hover { background: var(--accent-hover); }
+    button.action-btn:disabled {
       background: #94a3b8;
       cursor: not-allowed;
     }
     .btn-secondary {
-      background: #e2e8f0;
-      color: var(--text);
+      background: #e2e8f0 !important;
+      color: var(--text) !important;
     }
-    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-secondary:hover { background: #cbd5e1 !important; }
     .btn-danger {
-      background: #fee2e2;
-      color: var(--danger);
+      background: #fee2e2 !important;
+      color: var(--danger) !important;
     }
-    .btn-danger:hover { background: #fecaca; }
+    .btn-danger:hover { background: #fecaca !important; }
     .claimed-label {
       font-size: 0.88rem;
       font-weight: 600;
@@ -177,15 +237,16 @@
 <body>
   <div class="container">
     <header>
-      <h1>Lista de Regalos para el Bebé</h1>
-      <p class="subtitle">Elegí un regalo y anotá tu nombre para evitar duplicados.</p>
+      <h1>Lista de Regalos para Helena</h1>
+      <p class="disclaimer">
+        ¡Qué alegría compartir este momento con ustedes! Armamos esta lista con mucho cariño para quienes quieran hacerle un regalo a Helena y celebrar juntos su llegada, pero <strong>de ninguna manera es una obligación</strong>: su compañía y cariño son lo más importante. Los enlaces son solo a modo de referencia para mostrar el estilo o tipo de producto que nos gustaría tener. Si elegís alguno, acordate de anotar tu nombre así evitamos regalos repetidos.
+      </p>
     </header>
+
+    <nav id="tabsContainer" class="tabs" aria-label="Categorías de regalos"></nav>
 
     <div class="controls">
       <input id="searchInput" type="search" placeholder="Buscar por nombre del regalo..." />
-      <select id="categoryFilter">
-        <option value="">Todas las categorías</option>
-      </select>
     </div>
 
     <div id="statusMsg" class="status-msg">Cargando lista...</div>
@@ -198,23 +259,24 @@
       <p id="dialogItemName"></p>
       <input id="guestNameInput" type="text" placeholder="Tu nombre y apellido" required maxlength="80" />
       <div class="modal-actions">
-        <button type="button" id="cancelBtn" class="btn-secondary">Cancelar</button>
-        <button type="submit" id="confirmBtn">Guardar</button>
+        <button type="button" id="cancelBtn" class="action-btn btn-secondary">Cancelar</button>
+        <button type="submit" id="confirmBtn" class="action-btn">Guardar</button>
       </div>
     </form>
   </dialog>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbzYR0fag4-IY5bH5N7AXf9u7HnyJ1QjA8IbMHlMIM4x4552yI6QdVv8INOT1Tmxn711/exec';
+    const API_URL = 'PEGAR_AQUI_TU_URL_DE_APPS_SCRIPT';
 
     let allItems = [];
+    let activeCategory = '';
     let selectedItem = null;
-    let modalMode = 'claim'; // 'claim' | 'edit'
+    let modalMode = 'claim';
 
+    const tabsContainer = document.getElementById('tabsContainer');
     const listContainer = document.getElementById('listContainer');
     const statusMsg = document.getElementById('statusMsg');
     const searchInput = document.getElementById('searchInput');
-    const categoryFilter = document.getElementById('categoryFilter');
     const nameDialog = document.getElementById('nameDialog');
     const dialogTitle = document.getElementById('dialogTitle');
     const dialogItemName = document.getElementById('dialogItemName');
@@ -250,42 +312,74 @@
         if (!data.ok) throw new Error(data.error || 'Error al cargar datos.');
 
         allItems = data.items || [];
-        populateCategories(allItems);
+        renderTabs(allItems);
         renderList();
-        statusMsg.textContent = `${allItems.length} ítems en la lista.`;
       } catch (err) {
         statusMsg.className = 'status-msg error-msg';
         statusMsg.textContent = 'No se pudo cargar la lista: ' + err.message;
       }
     }
 
-    function populateCategories(items) {
-      const current = categoryFilter.value;
+    function renderTabs(items) {
       const categories = [...new Set(items.map(i => i.categoria).filter(Boolean))].sort();
-      categoryFilter.innerHTML = '<option value="">Todas las categorías</option>';
+      if (activeCategory && !categories.includes(activeCategory)) {
+        activeCategory = '';
+      }
+
+      tabsContainer.innerHTML = '';
+
+      const makeTab = (label, catValue, count) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tab-btn' + (activeCategory === catValue ? ' active' : '');
+        btn.setAttribute('aria-pressed', activeCategory === catValue ? 'true' : 'false');
+
+        const textSpan = document.createElement('span');
+        textSpan.textContent = label;
+
+        const countSpan = document.createElement('span');
+        countSpan.className = 'tab-count';
+        countSpan.textContent = String(count);
+
+        btn.appendChild(textSpan);
+        btn.appendChild(countSpan);
+
+        btn.addEventListener('click', () => {
+          activeCategory = catValue;
+          renderTabs(allItems);
+          renderList();
+        });
+
+        return btn;
+      };
+
+      tabsContainer.appendChild(makeTab('Todas', '', items.length));
+
       for (const cat of categories) {
-        const opt = document.createElement('option');
-        opt.value = cat;
-        opt.textContent = cat;
-        if (cat === current) opt.selected = true;
-        categoryFilter.appendChild(opt);
+        const count = items.filter(i => i.categoria === cat).length;
+        tabsContainer.appendChild(makeTab(cat, cat, count));
       }
     }
 
     function renderList() {
       const query = searchInput.value.trim().toLowerCase();
-      const cat = categoryFilter.value;
 
       const filtered = allItems.filter(item => {
-        const matchesCat = !cat || item.categoria === cat;
+        const matchesCat = !activeCategory || item.categoria === activeCategory;
         const matchesQuery = !query || item.nombreItem.toLowerCase().includes(query);
         return matchesCat && matchesQuery;
       });
 
       listContainer.innerHTML = '';
 
+      const catLabel = activeCategory ? ` en "${activeCategory}"` : '';
+      if (!statusMsg.classList.contains('error-msg') && !statusMsg.classList.contains('success-msg')) {
+        statusMsg.className = 'status-msg';
+        statusMsg.textContent = `Mostrando ${filtered.length} de ${allItems.length} ítems${catLabel}.`;
+      }
+
       if (filtered.length === 0) {
-        listContainer.innerHTML = '<p class="status-msg">No hay regalos que coincidan con el filtro.</p>';
+        listContainer.innerHTML = '<p class="status-msg">No hay regalos que coincidan con el filtro actual.</p>';
         return;
       }
 
@@ -344,20 +438,21 @@
 
           const editBtn = document.createElement('button');
           editBtn.type = 'button';
-          editBtn.className = 'btn-secondary';
+          editBtn.className = 'action-btn btn-secondary';
           editBtn.textContent = 'Editar';
           editBtn.addEventListener('click', () => openNameModal(item, 'edit'));
           actions.appendChild(editBtn);
 
           const releaseBtn = document.createElement('button');
           releaseBtn.type = 'button';
-          releaseBtn.className = 'btn-danger';
+          releaseBtn.className = 'action-btn btn-danger';
           releaseBtn.textContent = 'Liberar';
           releaseBtn.addEventListener('click', () => handleUnclaim(item, releaseBtn));
           actions.appendChild(releaseBtn);
         } else {
           const btn = document.createElement('button');
           btn.type = 'button';
+          btn.className = 'action-btn';
           btn.textContent = 'Anotarme';
           btn.addEventListener('click', () => openNameModal(item, 'claim'));
           actions.appendChild(btn);
@@ -408,11 +503,11 @@
         }
 
         selectedItem.nombre = data.nombre;
-        renderList();
         statusMsg.className = 'status-msg success-msg';
         statusMsg.textContent = modalMode === 'edit'
           ? `Reserva actualizada a nombre de ${data.nombre} para "${selectedItem.nombreItem}".`
           : `¡Listo! "${selectedItem.nombreItem}" quedó reservado a nombre de ${data.nombre}.`;
+        renderList();
       } catch (err) {
         nameDialog.close();
         statusMsg.className = 'status-msg error-msg';
@@ -438,9 +533,9 @@
         if (!data.ok) throw new Error(data.error || 'No se pudo liberar el regalo.');
 
         item.nombre = '';
-        renderList();
         statusMsg.className = 'status-msg success-msg';
         statusMsg.textContent = `"${item.nombreItem}" volvió a estar disponible.`;
+        renderList();
       } catch (err) {
         btnEl.disabled = false;
         btnEl.textContent = 'Liberar';
@@ -449,8 +544,10 @@
       }
     }
 
-    searchInput.addEventListener('input', renderList);
-    categoryFilter.addEventListener('change', renderList);
+    searchInput.addEventListener('input', () => {
+      statusMsg.classList.remove('success-msg', 'error-msg');
+      renderList();
+    });
 
     loadItems();
   </script>
